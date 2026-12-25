@@ -6,6 +6,6 @@
 
 namespace BulletPhysics {
 
-inline constexpr const char* VERSION = "1.5.2";
+inline constexpr const char* VERSION = "1.5.3";
 
 } // namespace BulletPhysics

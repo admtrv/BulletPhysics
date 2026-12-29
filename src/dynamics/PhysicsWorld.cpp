@@ -392,6 +392,11 @@ void PhysicsWorld::removeCollider(collision::collider::Collider* collider)
 
     m_collision.removeCollider(collider);
     m_colliders.erase(std::find(m_colliders.begin(), m_colliders.end(), collider));
+
+    // address may be reused by new collider
+    std::erase_if(m_manifolds, [collider](const auto& manifold) {
+        return manifold.colliderA == collider || manifold.colliderB == collider;
+    });
 }
 
 void PhysicsWorld::removeBody(RigidBody* body)
